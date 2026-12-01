@@ -15,7 +15,7 @@ Edit `config/projects.yml`:
 - `research_projects` contains manual research cards. Each entry requires a title and research question; findings appear only when supplied by the owner.
 - `quality_report_limit` controls the number of repositories shown in the full audit report and README summary.
 
-Featured projects stay curated. The updater discovers public repositories, omits forks, archived projects, empty projects, and configured exclusions from the gallery, then adds eligible non-featured projects to the recent section. Empty repositories are still included in the readiness audit so they are visible for review.
+Featured projects stay curated. The recent gallery prioritizes eligible non-featured public repositories, then fills open slots with the newest featured projects. It can include empty public repositories; private repositories, forks, archived repositories, and configured exclusions are skipped. Empty repositories also appear in the readiness audit.
 
 ## Generated features
 
@@ -30,7 +30,7 @@ When a suitable README image is found in the same public repository, the updater
 
 ## Workflow and safety
 
-`.github/workflows/update-portfolio.yml` runs daily at 00:17 UTC, on relevant manual changes, and by manual dispatch. It uses the built-in `GITHUB_TOKEN` with `contents: write`; it does not need a personal token. Third-party actions use versioned upstream releases. A bot-actor guard prevents the generated commit from re-triggering the workflow.
+`.github/workflows/update-portfolio.yml` runs every six hours at minute 17 UTC, on relevant repository changes, and by manual dispatch. It uses the built-in `GITHUB_TOKEN` with `contents: write`; it does not need a personal token. Third-party actions use versioned upstream releases. A bot-actor guard prevents the generated commit from re-triggering the workflow.
 
 The updater changes only the README sections between `AUTO-*` marker pairs. It fetches and validates required repository data before writing. API failures stop the run without changing the README or artwork; exhausted rate limits are reported explicitly. External links are left unverified rather than called broken.
 
