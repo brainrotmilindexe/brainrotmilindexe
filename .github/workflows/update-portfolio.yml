@@ -27,6 +27,8 @@ jobs:
     steps:
       - name: Check out profile repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v7.1.0
@@ -56,5 +58,7 @@ jobs:
             echo "No portfolio changes to commit."
           else
             git commit -m "Refresh public project portfolio"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
