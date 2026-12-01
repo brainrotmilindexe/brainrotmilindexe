@@ -10,7 +10,7 @@ on:
       - requirements.txt
       - .github/workflows/update-portfolio.yml
   schedule:
-    - cron: "17 0 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
