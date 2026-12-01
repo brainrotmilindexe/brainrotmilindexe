@@ -1,0 +1,26 @@
+identity: MiliMonster / M
+palette:
+  void: "#03060d"
+  midnight: "#07101d"
+  navy: "#0b1b2b"
+  ice: "#eef5ff"
+  mist: "#a8bad1"
+  cyan: "#70dff3"
+  violet: "#a18bea"
+  muted_magenta: "#ce82bc"
+typography:
+  display: "Arial, Helvetica, sans-serif"
+  technical: "ui-monospace, SFMono-Regular, Consolas, monospace"
+texture:
+  grain_opacity: 0.12
+  star_density: 0.0008
+  coordinate_grid_opacity: 0.08
+cards:
+  border: "#6dbbd5"
+  border_opacity: 0.28
+  corner_radius: 14
+  label_tracking: 1.6
+logo:
+  geometry: "custom angular M built from two symmetric chevrons"
+  orbit: "single fine cyan trajectory, open elliptical arc"
+  discovery_mark: "one four point star"
