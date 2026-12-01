@@ -18,7 +18,7 @@
 
 ## 01 / PROFILE
 
-I’m **MiliMonster**, a mechanical engineering student interested in aerospace systems, space science, artificial intelligence, and scientific computing. I build projects that connect real datasets and engineering methods to clear, usable tools.
+I’m **Milind Reddy**, a mechanical engineering student interested in aerospace systems, space science, artificial intelligence, and scientific computing. I build projects that connect real datasets and engineering methods to clear, usable tools.
 
 **Approach** &nbsp; `01 Learn` → `02 Build` → `03 Iterate`
 
