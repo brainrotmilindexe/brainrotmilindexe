@@ -8,6 +8,7 @@ featured_repositories:
 
 excluded_repositories:
   - brainrotmilindexe
+# Maximum number of automatically discovered projects shown in the recent gallery.
 recent_limit: 4
 mission_log_limit: 8
 constellation_limit: 30
