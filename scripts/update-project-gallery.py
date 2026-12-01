@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stable entry point for the daily public-repository gallery workflow."""
+"""Stable entry point for the six-hour public-repository gallery workflow."""
 
 from update_portfolio import main
 
