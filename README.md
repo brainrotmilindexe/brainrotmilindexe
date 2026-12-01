@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="./assets/banners/cosmic-header.svg" alt="A textured midnight nebula and orbital telemetry banner" width="100%" />
+<img src="./assets/logos/primary.svg" alt="Custom M orbital discovery mark" width="70" />
+
+<img src="./assets/banners/cosmic-header.svg" alt="Textured midnight nebula and orbital telemetry banner" width="100%" />
 
 <br />
 
@@ -14,15 +16,15 @@
 > **MECHANICAL ENGINEERING · AEROSPACE · COMPUTATIONAL SCIENCE**  
 > Exploring engineering questions through software, data, and research-led projects.
 
-<img src="./assets/dividers/section-profile.svg" alt="Profile section: star field and astronomical coordinate marks" width="100%" />
+<img src="./assets/dividers/section-profile.svg" alt="Star field and astronomical coordinate marks" width="100%" />
 
 ## 01 / PROFILE
 
-I’m **Milind Reddy**, a mechanical engineering student interested in aerospace systems, space science, artificial intelligence, and scientific computing. I build projects that connect real datasets and engineering methods to clear, usable tools.
+I’m **MiliMonster**, a mechanical engineering student interested in aerospace systems, space science, artificial intelligence, and scientific computing. I build projects that connect real datasets and engineering methods to clear, usable tools.
 
 **Approach** &nbsp; `01 Learn` → `02 Build` → `03 Iterate`
 
-<img src="./assets/dividers/section-mission.svg" alt="Mission status section: faint nebula dust and orbit lines" width="100%" />
+<img src="./assets/dividers/section-mission.svg" alt="Mission status section: nebula dust and orbital paths" width="100%" />
 
 ## 02 / MISSION STATUS
 
@@ -30,83 +32,14 @@ I’m **Milind Reddy**, a mechanical engineering student interested in aerospace
 |:--|:--|:--|
 | Aerospace systems · orbital mechanics · space science | Research tools · data analysis · engineering software | Computational engineering · AI/ML applications · scientific experimentation |
 
-These are interests and areas of exploration, not claims of professional expertise. Featured work below reflects public repositories; private work is not shown.
+Project lifecycle labels in the gallery come from `config/projects.yml`. An unset label stays **Not set** until it is reviewed and entered there.
 
 <img src="./assets/dividers/section-missions.svg" alt="Mission gallery section: star map and technical telemetry" width="100%" />
 
 ## 03 / FEATURED MISSIONS
 
 <!-- AUTO-FEATURED-START -->
-<table>
-<tr>
-<td width="100%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/astradecision"><img src="./assets/cards/featured-astradecision.svg" alt="astradecision Space Science project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/astradecision.jpg"><img src="./assets/previews/astradecision.jpg" alt="Locally stored README preview for astradecision" width="68%" /></a>
-
-**astradecision** · `SPACE SCIENCE` · `★ 2` · `⑂ 0`  
-An asteroid mission intelligence explorer using NASA/JPL NHATS and SBDB data. Compares mission trade-offs, Pareto-efficient options, and ranking robustness under changing preferences. This is a decision aid;…
-
-`TypeScript` `Python` `FastAPI` `NASA/JPL APIs`
-
-`created 2026-11-30 · updated 2026-11-30`
-
-[Repository ↗](https://github.com/brainrotmilindexe/astradecision) · [Repository preview ↗](./assets/previews/astradecision.jpg)
-
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/MYOrchard"><img src="./assets/cards/featured-myorchard.svg" alt="MYOrchard Engineering project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/myorchard.png"><img src="./assets/previews/myorchard.png" alt="Locally stored README preview for MYOrchard" width="68%" /></a>
-
-**MYOrchard** · `ENGINEERING` · `★ 1` · `⑂ 0`  
-A full-stack analytics workbench for data profiling, quality, cleaning, statistics, modelling, simulation, and reports. Its preserved mango demonstration data is synthetic; the application can also analyse…
-
-`Python` `React` `TypeScript` `FastAPI` `scikit-learn`
-
-`created 2026-10-26 · updated 2026-11-04`
-
-[Repository ↗](https://github.com/brainrotmilindexe/MYOrchard) · [Repository preview ↗](./assets/previews/myorchard.png)
-
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/acrooosverse"><img src="./assets/cards/featured-acrooosverse.svg" alt="acrooosverse Astronomy project artwork" width="100%" /></a>
-
-
-**acrooosverse** · `ASTRONOMY` · `★ 1` · `⑂ 0`  
-A NASA imagery discovery platform with mission records, curated collections, astronomy notes, and a browser-local Field Book for saved records.
-
-`React` `TypeScript` `NASA APIs`
-
-`created 2026-11-07 · updated 2026-11-08`
-
-[Repository ↗](https://github.com/brainrotmilindexe/acrooosverse)
-
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/VayuMetricz"><img src="./assets/cards/featured-vayumetricz.svg" alt="VayuMetricz Weather project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/vayumetricz.png"><img src="./assets/previews/vayumetricz.png" alt="Locally stored README preview for VayuMetricz" width="68%" /></a>
-
-**VayuMetricz** · `WEATHER` · `★ 1` · `⑂ 0`  
-A weather intelligence application with live conditions, forecasts, air-quality data, sampled map layers, and transparent rules built on Open-Meteo APIs.
-
-`React` `TypeScript` `Open-Meteo` `Leaflet`
-
-`created 2026-11-17 · updated 2026-11-19`
-
-[Repository ↗](https://github.com/brainrotmilindexe/VayuMetricz) · [Repository preview ↗](./assets/previews/vayumetricz.png)
-
-</td>
-</tr>
-</table>
+<!-- Generated from config/projects.yml. Edit the config to curate this section. -->
 <!-- AUTO-FEATURED-END -->
 
 <img src="./assets/dividers/section-toolkit.svg" alt="Engineering toolkit section: instrument grid over a dark nebula" width="100%" />
@@ -119,9 +52,21 @@ A weather intelligence application with live conditions, forecasts, air-quality 
 **Exploring**  
 `Aerospace engineering` · `Orbital mechanics` · `Scientific computing` · `Machine learning` · `Numerical methods` · `Engineering simulation`
 
-<img src="./assets/dividers/section-telemetry.svg" alt="Activity telemetry section: dark star field and plotted orbital trace" width="100%" />
+<img src="./assets/dividers/section-constellation.svg" alt="Constellation map section: project nodes and research orbits" width="100%" />
 
-## 05 / ACTIVITY TELEMETRY
+## 05 / PROJECT CONSTELLATION
+
+<img src="./assets/maps/project-constellation.svg" alt="Automatically grouped project constellation map" width="100%" />
+
+Each star has a matching repository link below. The map shows up to the configured project limit; the archive keeps every public repository available.
+
+<!-- AUTO-CONSTELLATION-START -->
+<!-- Generated by scripts/update-project-gallery.py. -->
+<!-- AUTO-CONSTELLATION-END -->
+
+<img src="./assets/dividers/section-telemetry.svg" alt="Activity telemetry section: star field and plotted orbital trace" width="100%" />
+
+## 06 / ACTIVITY TELEMETRY
 
 <div align="center">
 
@@ -129,23 +74,42 @@ A weather intelligence application with live conditions, forecasts, air-quality 
 
 </div>
 
-GitHub’s native contribution calendar below this README is the activity heatmap. The local dashboard summarizes public repository activity and refreshes with the daily gallery workflow.
+GitHub’s native contribution calendar below this README remains the activity heatmap. This local dashboard summarizes public project metadata.
 
-<img src="./assets/dividers/section-research.svg" alt="Research interests section: star-map coordinates and subtle violet dust" width="100%" />
+<img src="./assets/dividers/section-mission-log.svg" alt="Mission log section: deployment history over cosmic telemetry" width="100%" />
 
-## 06 / RESEARCH INTERESTS
+## 07 / MISSION LOG
 
-`AEROSPACE` &nbsp; propulsion · orbital systems · mission trade-offs  
-`SPACE SCIENCE` &nbsp; asteroids · astronomy · scientific archives  
-`COMPUTATION` &nbsp; data quality · numerical analysis · reproducible methods  
-`AI / ML` &nbsp; prediction · modelling · data-driven engineering
+<!-- AUTO-MISSION-LOG-START -->
+<!-- Chronological project timeline from public repository metadata. -->
+<!-- AUTO-MISSION-LOG-END -->
+
+<img src="./assets/dividers/section-quality.svg" alt="Readiness audit section: project quality instruments" width="100%" />
+
+## 08 / PORTFOLIO READINESS
+
+<!-- AUTO-QUALITY-START -->
+<!-- Automated checklist and suggestions; external links are not probed. -->
+<!-- AUTO-QUALITY-END -->
+
+The audit reports repository checks and suggestions. It does not write project content or mark a project ready based on missing or unavailable data.
+
+<img src="./assets/dividers/section-research.svg" alt="Research interests section: star-map coordinates and violet dust" width="100%" />
+
+## 09 / RESEARCH DIVISION
+
+Research cards are built from the hand-maintained entries in `config/projects.yml`.
+
+<!-- AUTO-RESEARCH-START -->
+<!-- Manually configured research metadata; findings appear only when entered by the owner. -->
+<!-- AUTO-RESEARCH-END -->
 
 <img src="./assets/dividers/section-recent.svg" alt="Recent missions section: distant galaxy haze and tracking marks" width="100%" />
 
-## 07 / RECENT PUBLIC PROJECTS
+## 10 / RECENT PUBLIC PROJECTS
 
 <!-- AUTO-RECENT-START -->
-_No matching public projects are available yet._
+<!-- Automatically discovered, non-featured public repositories. -->
 <!-- AUTO-RECENT-END -->
 
 <div align="center">
@@ -153,6 +117,8 @@ _No matching public projects are available yet._
 [All public repositories ↗](https://github.com/brainrotmilindexe?tab=repositories)
 
 <br />
+
+<img src="./assets/logos/mission-insignia.svg" alt="MiliMonster aerospace insignia" width="84" />
 
 <img src="./assets/dividers/footer-orbit.svg" alt="A faint orbital trace fading into a textured star field" width="100%" />
 

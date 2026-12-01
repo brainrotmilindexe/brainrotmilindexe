@@ -1,24 +1,37 @@
-# Portfolio gallery automation
+# Cosmic engineering portfolio system
 
-The profile repository owns its banner, texture strips, dividers, telemetry card, and generated project art under `assets/`. No README image depends on a badge or stats host. When a selected project's README contains a usable image in that same public repository, the updater copies one small image into `assets/previews/` and points the gallery at the local copy. Images hosted elsewhere are skipped.
+The profile uses original, repository-owned SVG artwork under `assets/`. `assets/design-system.yml` defines the shared palette, typography, texture, and card rules. The geometric M identity set lives under `assets/logos/`; `avatar-ready.svg` is only an export candidate, and the account avatar is left alone.
 
-## Curating the gallery
+## Gallery controls
 
 Edit `config/projects.yml`:
 
-- Put repository names in `featured_repositories` to keep them in the large, curated section. Order in this list controls display order.
-- Put names in `excluded_repositories` to hide them.
-- Set `recent_limit` to control the recent-project count.
-- Use `category_overrides` when automatic classification needs correction.
-- Use `description_overrides`, `homepage_overrides`, and `preview_image_overrides` for manual copy, demo links, or an image already stored under `assets/`.
-- Add `featured_details` for featured-card categories and technology labels.
+- `featured_repositories` controls the curated cards and their order.
+- `excluded_repositories` hides specific repositories.
+- `recent_limit`, `mission_log_limit`, and `constellation_limit` bound generated sections.
+- `category_overrides` corrects automatic classifications.
+- `description_overrides`, `homepage_overrides`, and `preview_image_overrides` provide reviewed presentation details.
+- `status_overrides` sets lifecycle labels. An absent status is displayed as `Not set`.
+- `research_projects` contains manual research cards. Each entry requires a title and research question; findings appear only when supplied by the owner.
+- `quality_report_limit` controls the number of repositories shown in the full audit report and README summary.
 
-The updater fetches only public repositories, and filters forks, archived projects, empty repositories, and configured exclusions. New repositories appear in the recent gallery after the daily check; they do not displace the curated list. The profile links to the complete repository archive.
+Featured projects stay curated. The updater discovers public repositories, omits forks, archived projects, empty projects, and configured exclusions from the gallery, then adds eligible non-featured projects to the recent section. Empty repositories are still included in the readiness audit so they are visible for review.
 
-## Workflow behavior
+## Generated features
 
-`.github/workflows/update-portfolio.yml` runs daily at 00:17 UTC, on configuration/code pushes, and by manual dispatch. It uses GitHub's public repository API and the built-in `GITHUB_TOKEN`; no personal token or paid image service is needed. It writes only between the two generated README marker pairs and replaces deterministic artwork under `assets/`. It commits only when the generated output changes.
+- **Project constellation:** textured SVG grouped into six engineering and computing domains. Every visible node has a matching repository link listed below the map. Additional projects remain in the repository archive.
+- **Mission log:** chronological creation-date timeline with domain, configured status, summary, repository, and demo link when available.
+- **Project DNA:** repository cards show metadata from GitHub, including category, language, topics, creation/update dates, stars, forks, status, and demo link when available.
+- **Readiness audit:** checks README, description, topics, relevant preview/demo, `.gitignore`, configured status, empty state, and relative README links. It writes `reports/portfolio-quality.md` and a compact README summary. External URLs are not probed, and unavailable API checks are labelled unavailable.
+- **Research division:** cards come only from manually maintained configuration; the updater does not invent results, datasets, methods, or publications.
+- **Logo exports:** `scripts/export_logo_png.py` creates a transparent primary PNG and a square avatar-ready PNG from local vector geometry, with only Python's standard library.
 
-If the repository-list API or README markers fail validation, the updater stops before writing README or artwork. README-image lookup is optional: non-image, oversized, external, or unavailable previews fall back to a local category graphic.
+When a suitable README image is found in the same public repository, the updater copies it to `assets/previews/`. External-hosted README images are ignored; category artwork remains the fallback.
 
-Run checks with `python -m unittest discover -s tests -v`. For an offline preview, pass a JSON repository fixture with `python scripts/update-project-gallery.py --repositories-file fixture.json`.
+## Workflow and safety
+
+`.github/workflows/update-portfolio.yml` runs daily at 00:17 UTC, on relevant manual changes, and by manual dispatch. It uses the built-in `GITHUB_TOKEN` with `contents: write`; it does not need a personal token. Third-party actions use versioned upstream releases. A bot-actor guard prevents the generated commit from re-triggering the workflow.
+
+The updater changes only the README sections between `AUTO-*` marker pairs. It fetches and validates required repository data before writing. API failures stop the run without changing the README or artwork; exhausted rate limits are reported explicitly. External links are left unverified rather than called broken.
+
+Run checks locally with `python -m unittest discover -s tests -v`. Generate the PNG logos with `python scripts/export_logo_png.py`. For offline preview data, use `python scripts/update-project-gallery.py --repositories-file fixture.json`.
