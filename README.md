@@ -11,6 +11,25 @@
 
 </div>
 
+### I build interactive tools for engineering and space science.
+
+I’m **MiliMonster**, a mechanical engineering student exploring aerospace systems, astronomy, and scientific computing. My projects turn public data and engineering ideas into tools people can inspect and use.
+
+`Python` · `TypeScript` · `React` · `FastAPI` · `Scientific computing`
+
+| Start with | What it explores |
+|:--|:--|
+| [AstraDecision](https://github.com/brainrotmilindexe/astradecision) | Asteroid mission trade-offs and decision analysis |
+| [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse) | NASA imagery, astronomy notes, and mission records |
+| [VayuMetricz](https://github.com/brainrotmilindexe/VayuMetricz) | Weather, forecasts, and air quality |
+| [MYOrchard](https://github.com/brainrotmilindexe/MYOrchard) | Data profiling, quality, and analytics |
+
+Building in aerospace, science, or engineering software? Explore a repo and open an issue to share an idea or report a problem.
+
+<div align="center">
+<img src="./assets/orbit-loop.gif" alt="Looping animation of a satellite tracing an orbit around a planet" width="480" />
+</div>
+
 <br />
 
 > **MECHANICAL ENGINEERING · AEROSPACE · COMPUTATIONAL SCIENCE**  
@@ -39,84 +58,7 @@ Project lifecycle labels in the gallery come from `config/projects.yml`. An unse
 ## 03 / FEATURED MISSIONS
 
 <!-- AUTO-FEATURED-START -->
-<table>
-<tr>
-<td width="100%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/astradecision"><img src="./assets/cards/featured-astradecision.svg" alt="astradecision Space Science project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/astradecision.jpg"><img src="./assets/previews/astradecision.jpg" alt="Locally stored README preview for astradecision" width="68%" /></a>
-
-**astradecision** · `SPACE SCIENCE`  
-An asteroid mission intelligence explorer using NASA/JPL NHATS and SBDB data. Compares mission trade-offs, Pareto-efficient options, and ranking robustness under changing preferences. This is a decision aid;…
-
-`TypeScript` `Python` `FastAPI` `NASA/JPL APIs`
-
-`STATUS / Not set` · `★ 2` · `⑂ 0`
-
-`created 2026-11-30 · updated 2026-11-30`
-
-[Repository ↗](https://github.com/brainrotmilindexe/astradecision) · [Repository preview ↗](./assets/previews/astradecision.jpg)
-
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/MYOrchard"><img src="./assets/cards/featured-myorchard.svg" alt="MYOrchard Engineering project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/myorchard.png"><img src="./assets/previews/myorchard.png" alt="Locally stored README preview for MYOrchard" width="68%" /></a>
-
-**MYOrchard** · `ENGINEERING`  
-A full-stack analytics workbench for data profiling, quality, cleaning, statistics, modelling, simulation, and reports. Its preserved mango demonstration data is synthetic; the application can also analyse…
-
-`Python` `React` `TypeScript` `FastAPI` `scikit-learn`
-
-`STATUS / Not set` · `★ 1` · `⑂ 0`
-
-`created 2026-10-26 · updated 2026-11-04`
-
-[Repository ↗](https://github.com/brainrotmilindexe/MYOrchard) · [Repository preview ↗](./assets/previews/myorchard.png)
-
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/acrooosverse"><img src="./assets/cards/featured-acrooosverse.svg" alt="acrooosverse Astronomy project artwork" width="100%" /></a>
-
-
-**acrooosverse** · `ASTRONOMY`  
-A NASA imagery discovery platform with mission records, curated collections, astronomy notes, and a browser-local Field Book for saved records.
-
-`React` `TypeScript` `NASA APIs`
-
-`STATUS / Not set` · `★ 1` · `⑂ 0`
-
-`created 2026-11-07 · updated 2026-11-08`
-
-[Repository ↗](https://github.com/brainrotmilindexe/acrooosverse)
-
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/VayuMetricz"><img src="./assets/cards/featured-vayumetricz.svg" alt="VayuMetricz Weather project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/vayumetricz.png"><img src="./assets/previews/vayumetricz.png" alt="Locally stored README preview for VayuMetricz" width="68%" /></a>
-
-**VayuMetricz** · `WEATHER`  
-A weather intelligence application with live conditions, forecasts, air-quality data, sampled map layers, and transparent rules built on Open-Meteo APIs.
-
-`React` `TypeScript` `Open-Meteo` `Leaflet`
-
-`STATUS / Not set` · `★ 1` · `⑂ 0`
-
-`created 2026-11-17 · updated 2026-11-19`
-
-[Repository ↗](https://github.com/brainrotmilindexe/VayuMetricz) · [Repository preview ↗](./assets/previews/vayumetricz.png)
-
-</td>
-</tr>
-</table>
+<!-- Generated from config/projects.yml. Edit the config to curate this section. -->
 <!-- AUTO-FEATURED-END -->
 
 <img src="./assets/dividers/section-toolkit.svg" alt="Engineering toolkit section: instrument grid over a dark nebula" width="100%" />
@@ -138,14 +80,7 @@ A weather intelligence application with live conditions, forecasts, air-quality 
 Each star has a matching repository link below. The map shows up to the configured project limit; the archive keeps every public repository available.
 
 <!-- AUTO-CONSTELLATION-START -->
-**SPACE SYSTEMS**  
-★ [astradecision](https://github.com/brainrotmilindexe/astradecision)
-
-**INTELLIGENCE**  
-★ [MYOrchard](https://github.com/brainrotmilindexe/MYOrchard)
-
-**GENERAL**  
-★ [VayuMetricz](https://github.com/brainrotmilindexe/VayuMetricz)  ·  ★ [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse)
+<!-- Generated by scripts/update-project-gallery.py. -->
 <!-- AUTO-CONSTELLATION-END -->
 
 <img src="./assets/dividers/section-telemetry.svg" alt="Activity telemetry section: star field and plotted orbital trace" width="100%" />
@@ -154,7 +89,7 @@ Each star has a matching repository link below. The map shows up to the configur
 
 <div align="center">
 
-<a href="https://github.com/brainrotmilindexe?tab=repositories"><img src="./assets/cards/stats-dashboard.svg" alt="Daily refreshed public repository, stars, forks, and language telemetry" width="100%" /></a>
+<a href="https://github.com/brainrotmilindexe?tab=repositories"><img src="./assets/cards/stats-dashboard.svg" alt="Six-hour refreshed public repository, stars, forks, and language telemetry" width="100%" /></a>
 
 </div>
 
@@ -165,12 +100,7 @@ GitHub’s native contribution calendar below this README remains the activity h
 ## 07 / MISSION LOG
 
 <!-- AUTO-MISSION-LOG-START -->
-| DATE / PROJECT | DOMAIN / STATUS | MISSION SUMMARY | LINKS |
-|:--|:--|:--|:--|
-| `2026-11-30` · [astradecision](https://github.com/brainrotmilindexe/astradecision) | `Space Science` · `Not set` | An asteroid mission intelligence explorer using NASA/JPL NHATS and SBDB data. Compares mission trade-offs, Pareto-efficient… | [Repository ↗](https://github.com/brainrotmilindexe/astradecision) · [DNA card](./assets/cards/dna-astradecision.svg) |
-| `2026-11-17` · [VayuMetricz](https://github.com/brainrotmilindexe/VayuMetricz) | `Weather` · `Not set` | A weather intelligence application with live conditions, forecasts, air-quality data, sampled map layers, and transparent… | [Repository ↗](https://github.com/brainrotmilindexe/VayuMetricz) · [DNA card](./assets/cards/dna-vayumetricz.svg) |
-| `2026-11-07` · [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse) | `General` · `Not set` | A NASA imagery discovery platform with mission records, curated collections, astronomy notes, and a browser-local Field… | [Repository ↗](https://github.com/brainrotmilindexe/acrooosverse) · [DNA card](./assets/cards/dna-acrooosverse.svg) |
-| `2026-10-26` · [MYOrchard](https://github.com/brainrotmilindexe/MYOrchard) | `Data Science` · `Not set` | A full-stack analytics workbench for data profiling, quality, cleaning, statistics, modelling, simulation, and reports. Its… | [Repository ↗](https://github.com/brainrotmilindexe/MYOrchard) · [DNA card](./assets/cards/dna-myorchard.svg) |
+<!-- Chronological project timeline from public repository metadata. -->
 <!-- AUTO-MISSION-LOG-END -->
 
 <img src="./assets/dividers/section-quality.svg" alt="Readiness audit section: project quality instruments" width="100%" />
@@ -178,14 +108,7 @@ GitHub’s native contribution calendar below this README remains the activity h
 ## 08 / PORTFOLIO READINESS
 
 <!-- AUTO-QUALITY-START -->
-| REPOSITORY | PORTFOLIO STATUS | NEXT CHECK |
-|:--|:--|:--|
-| [astradecision](https://github.com/brainrotmilindexe/astradecision) | `Not set` | topics missing |
-| [VayuMetricz](https://github.com/brainrotmilindexe/VayuMetricz) | `Not set` | topics missing |
-| [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse) | `Not set` | topics missing |
-| [MYOrchard](https://github.com/brainrotmilindexe/MYOrchard) | `Not set` | topics missing |
-
-[Open the full readiness report](./reports/portfolio-quality.md). Checks are based on repository data; external README links are not probed.
+<!-- Automated checklist and suggestions; external links are not probed. -->
 <!-- AUTO-QUALITY-END -->
 
 The audit reports repository checks and suggestions. It does not write project content or mark a project ready based on missing or unavailable data.
@@ -197,9 +120,7 @@ The audit reports repository checks and suggestions. It does not write project c
 Research cards are built from the hand-maintained entries in `config/projects.yml`.
 
 <!-- AUTO-RESEARCH-START -->
-_Research division is ready for manually curated questions. No findings or publications have been added yet._
-
-Add research metadata in `config/projects.yml`; only enter findings after you have verified them.
+<!-- Manually configured research metadata; findings appear only when entered by the owner. -->
 <!-- AUTO-RESEARCH-END -->
 
 <img src="./assets/dividers/section-recent.svg" alt="Recent missions section: distant galaxy haze and tracking marks" width="100%" />
@@ -209,80 +130,7 @@ Add research metadata in `config/projects.yml`; only enter findings after you ha
 Latest eligible public repositories, refreshed automatically every six hours. This panel shows up to four projects; it prioritizes projects outside the featured gallery and fills any open slots with the newest featured projects. Empty public repositories can appear here too. Forks and archived repositories are skipped.
 
 <!-- AUTO-RECENT-START -->
-<table>
-<tr>
-<td width="50%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/astradecision"><img src="./assets/cards/recent-astradecision.svg" alt="astradecision Space Science project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/astradecision.jpg"><img src="./assets/previews/astradecision.jpg" alt="Locally stored README preview for astradecision" width="68%" /></a>
-
-**astradecision** · `SPACE SCIENCE` · `NEW`  
-An asteroid mission intelligence explorer using NASA/JPL NHATS and SBDB data. Compares mission trade-offs, Pareto-efficient options, and ranking…
-
-`TypeScript`
-
-`STATUS / Not set` · `★ 2` · `⑂ 0`
-
-`created 2026-11-30 · updated 2026-11-30`
-
-[Repository ↗](https://github.com/brainrotmilindexe/astradecision) · [Repository preview ↗](./assets/previews/astradecision.jpg)
-
-</td>
-<td width="50%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/VayuMetricz"><img src="./assets/cards/recent-vayumetricz.svg" alt="VayuMetricz Weather project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/vayumetricz.png"><img src="./assets/previews/vayumetricz.png" alt="Locally stored README preview for VayuMetricz" width="68%" /></a>
-
-**VayuMetricz** · `WEATHER` · `NEW`  
-A weather intelligence application with live conditions, forecasts, air-quality data, sampled map layers, and transparent rules built on Open-Meteo…
-
-`TypeScript`
-
-`STATUS / Not set` · `★ 1` · `⑂ 0`
-
-`created 2026-11-17 · updated 2026-11-19`
-
-[Repository ↗](https://github.com/brainrotmilindexe/VayuMetricz) · [Repository preview ↗](./assets/previews/vayumetricz.png)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/acrooosverse"><img src="./assets/cards/recent-acrooosverse.svg" alt="acrooosverse General project artwork" width="100%" /></a>
-
-
-**acrooosverse** · `GENERAL` · `NEW`  
-A NASA imagery discovery platform with mission records, curated collections, astronomy notes, and a browser-local Field Book for saved records.
-
-`TypeScript`
-
-`STATUS / Not set` · `★ 1` · `⑂ 0`
-
-`created 2026-11-07 · updated 2026-11-08`
-
-[Repository ↗](https://github.com/brainrotmilindexe/acrooosverse)
-
-</td>
-<td width="50%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/MYOrchard"><img src="./assets/cards/recent-myorchard.svg" alt="MYOrchard Data Science project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/myorchard.png"><img src="./assets/previews/myorchard.png" alt="Locally stored README preview for MYOrchard" width="68%" /></a>
-
-**MYOrchard** · `DATA SCIENCE` · `NEW`  
-A full-stack analytics workbench for data profiling, quality, cleaning, statistics, modelling, simulation, and reports. Its preserved mango…
-
-`Python`
-
-`STATUS / Not set` · `★ 1` · `⑂ 0`
-
-`created 2026-10-26 · updated 2026-11-04`
-
-[Repository ↗](https://github.com/brainrotmilindexe/MYOrchard) · [Repository preview ↗](./assets/previews/myorchard.png)
-
-</td>
-</tr>
-</table>
+<!-- Automatically discovered, non-featured public repositories. -->
 <!-- AUTO-RECENT-END -->
 
 <div align="center">
