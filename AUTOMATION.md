@@ -30,7 +30,7 @@ When a suitable README image is found in the same public repository, the updater
 
 ## Workflow and safety
 
-`.github/workflows/update-portfolio.yml` runs every six hours at minute 17 UTC, on relevant repository changes, and by manual dispatch. It uses the built-in `GITHUB_TOKEN` with `contents: write`; it does not need a personal token. Third-party actions use versioned upstream releases. A bot-actor guard prevents the generated commit from re-triggering the workflow.
+`.github/workflows/update-portfolio.yml` runs every six hours at minute 17 UTC, on relevant repository changes, and by manual dispatch. It uses the built-in `GITHUB_TOKEN` with `contents: write`; it does not need a personal token. The workflow fetches and rebases onto the latest `main` before pushing generated files, so concurrent manual commits do not cause avoidable push rejections. Third-party actions use versioned upstream releases. A bot-actor guard prevents the generated commit from re-triggering the workflow.
 
 The updater changes only the README sections between `AUTO-*` marker pairs. It fetches and validates required repository data before writing. API failures stop the run without changing the README or artwork; exhausted rate limits are reported explicitly. External links are left unverified rather than called broken.
 
