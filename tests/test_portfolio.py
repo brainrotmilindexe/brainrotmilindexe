@@ -139,6 +139,10 @@ class PortfolioTests(unittest.TestCase):
             self.assertIn("Keep this note.", first)
             self.assertIn("featured", first)
             self.assertIn("new-project", first)
+            recent_section = first.split("<!-- AUTO-RECENT-START -->", 1)[1].split("<!-- AUTO-RECENT-END -->", 1)[0]
+            self.assertIn("**new-project**", recent_section)
+            self.assertIn("**featured**", recent_section)
+            self.assertLess(recent_section.index("**new-project**"), recent_section.index("**featured**"))
             self.assertTrue((root / "assets" / "cards" / "dna-featured.svg").exists())
             self.assertTrue((root / "assets" / "cards" / "dna-new-project.svg").exists())
             self.assertIn("AUTO-CONSTELLATION", first)
