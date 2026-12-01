@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">MiliMonster avatar-ready mark</title>
+  <desc id="desc">A high-contrast square profile mark with a custom M, partial orbit and discovery star.</desc>
+  <defs><radialGradient id="space"><stop stop-color="#102640"/><stop offset="1" stop-color="#03060d"/></radialGradient></defs>
+  <rect width="512" height="512" rx="96" fill="url(#space)"/>
+  <circle cx="256" cy="256" r="206" fill="none" stroke="#92a9c2" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M83 302C134 129 295 67 424 165c41 31 17 88-27 120" fill="none" stroke="#70dff3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M140 380V146l116 141 116-141v234h-54V252l-62 77-62-77v128z" fill="#eef5ff"/>
+  <path d="M410 111l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#a18bea"/>
+</svg>

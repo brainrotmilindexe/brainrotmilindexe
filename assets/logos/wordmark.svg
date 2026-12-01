@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="190" viewBox="0 0 860 190" role="img" aria-labelledby="title">
+  <title id="title">MiliMonster personal wordmark</title>
+  <g transform="translate(10 -45) scale(.62)">
+    <path d="M34 169C65 72 155 35 236 84c35 21 23 65-11 85-21 12-43 14-62 10" fill="none" stroke="#70dff3" stroke-width="3" stroke-linecap="round"/>
+    <path d="M67 207V72l73 87 73-87v135h-34v-55l-39 47-39-47v55z" fill="#eef5ff"/>
+    <path d="M231 59l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#a18bea"/>
+  </g>
+  <text x="205" y="90" fill="#eef5ff" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="700">MiliMonster</text>
+  <text x="209" y="124" fill="#82cadd" font-family="monospace" font-size="13" letter-spacing="3">ENGINEERING · SPACE · DISCOVERY</text>
+  <path d="M208 144h530" stroke="#70dff3" stroke-opacity=".35"/>
+</svg>

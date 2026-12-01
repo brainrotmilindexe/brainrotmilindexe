@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280" role="img" aria-labelledby="title">
+  <title id="title">MiliMonster monochrome M insignia</title>
+  <g fill="none" stroke="#f4f7fb" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 169C65 72 155 35 236 84c35 21 23 65-11 85-21 12-43 14-62 10" stroke-width="3"/>
+    <path d="M67 207V72l73 87 73-87v135h-34v-55l-39 47-39-47v55z" fill="#f4f7fb" stroke-width="2"/>
+    <path d="M231 59l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f4f7fb"/>
+    <circle cx="34" cy="169" r="4" fill="#f4f7fb"/>
+  </g>
+</svg>

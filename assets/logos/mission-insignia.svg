@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">MiliMonster aerospace mission insignia</title>
+  <desc id="desc">Angular M symbol inside an open hexagonal flight insignia with a single orbital route.</desc>
+  <path d="M103 22h114l81 138-81 138H103L22 160z" fill="#06101d" stroke="#70dff3" stroke-width="2" stroke-opacity=".75"/>
+  <path d="M117 46h86l66 114-66 114h-86L51 160z" fill="none" stroke="#a18bea" stroke-width="1" stroke-opacity=".45"/>
+  <path d="M55 183C88 84 191 63 254 119c22 20 6 56-22 69" fill="none" stroke="#70dff3" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M90 217V99l61 73 61-73v118h-30v-46l-31 36-31-36v46z" fill="#eef5ff"/>
+  <path d="M246 92l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#a18bea"/>
+  <text x="160" y="299" text-anchor="middle" fill="#a7bed5" font-family="monospace" font-size="9" letter-spacing="2">M / FLIGHT SYSTEMS</text>
+</svg>
