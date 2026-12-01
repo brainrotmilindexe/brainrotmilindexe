@@ -4,8 +4,11 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import datetime as dt
 import html
 import json
+import math
 import os
 import random
 import re
@@ -111,6 +114,9 @@ def request(url: str, token: str | None = None, accept: str = "application/vnd.g
             return body, response.headers
     except urllib.error.HTTPError as exc:
         message = exc.read().decode("utf-8", "replace")[:500]
+        if exc.code == 403 and exc.headers.get("X-RateLimit-Remaining") == "0":
+            reset = exc.headers.get("X-RateLimit-Reset", "unknown")
+            raise RuntimeError(f"GitHub API rate limit reached; reset epoch {reset}. No portfolio files were changed.") from exc
         raise RuntimeError(f"GitHub returned HTTP {exc.code} for {url}: {message}") from exc
     except (urllib.error.URLError, TimeoutError) as exc:
         raise RuntimeError(f"Could not reach GitHub API for {url}: {exc}") from exc
@@ -175,7 +181,7 @@ def repository_preview(repo: dict, token: str | None, api: str) -> tuple[str, by
     return None
 
 
-def normalized_repositories(repositories: list[dict], config: dict) -> list[dict]:
+def normalized_repositories(repositories: list[dict], config: dict, include_empty: bool = False) -> list[dict]:
     excluded = {str(x).casefold() for x in config.get("excluded_repositories", [])}
     filtered = []
     for repo in repositories:
@@ -188,7 +194,7 @@ def normalized_repositories(repositories: list[dict], config: dict) -> list[dict
             continue
         if config.get("exclude_archived", True) and repo.get("archived"):
             continue
-        if int(repo.get("size") or 0) <= 0:
+        if not include_empty and int(repo.get("size") or 0) <= 0:
             continue
         repo["category"] = classify(repo, config.get("category_overrides", {}))
         filtered.append(repo)
@@ -304,7 +310,289 @@ def card_svg(repo: dict, category: str, language: str) -> str:
 <rect width="900" height="232" rx="16" fill="url(#bg)"/><ellipse cx="218" cy="215" rx="310" ry="130" fill="url(#nebulaA)"/><ellipse cx="770" cy="14" rx="200" ry="105" fill="url(#nebulaB)"/><rect width="900" height="232" rx="16" fill="url(#micro)"/><rect width="900" height="232" rx="16" fill="url(#grid)"/>{stars}
 <path d="M20 48H880M20 207H880" stroke="#a9bbd6" stroke-opacity=".23"/><path d="M26 62h64m12 0h26m-102 5h38" stroke="{accents[0]}" stroke-opacity=".65"/><text x="32" y="34" fill="{accents[0]}" font-family="monospace" font-size="10" letter-spacing="2.2">MISSION FILE / {safe_category}</text>
 <text x="34" y="112" fill="#f0f5fb" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700">{safe_name}</text><text x="36" y="141" fill="#b7c8dd" font-family="Arial,Helvetica,sans-serif" font-size="13">{short_desc}</text><text x="36" y="182" fill="#9db0c9" font-family="monospace" font-size="10" letter-spacing="1.2">{lang}</text>
-<g fill="none" stroke="{accents[0]}" stroke-opacity=".76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{motif}</g><text x="754" y="221" fill="#8195b2" font-family="monospace" font-size="8" letter-spacing="1.3">DEEP FIELD // {stable_seed(name) % 999:03d}</text></svg>'''
+<g fill="none" stroke="{accents[0]}" stroke-opacity=".76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{motif}</g>
+<g transform="translate(835 8) scale(.11)" fill="#eef5ff"><path d="M67 207V72l73 87 73-87v135h-34v-55l-39 47-39-47v55z"/></g><text x="754" y="221" fill="#8195b2" font-family="monospace" font-size="8" letter-spacing="1.3">M / DEEP FIELD // {stable_seed(name) % 999:03d}</text></svg>'''
+
+
+def dna_card_svg(repo: dict, config: dict) -> str:
+    """Build a repository-specific, metadata-rich engineering DNA card."""
+    name = str(repo.get("name", "Project"))
+    category = str(repo.get("category", "General"))
+    accent = PALETTES.get(category, PALETTES["General"])[0]
+    topics = repo.get("topics") or []
+    topic_line = " · ".join(str(x) for x in topics[:5]) or "No topics configured"
+    status = config.get("status_overrides", {}).get(name, "Not set")
+    homepage = config.get("homepage_overrides", {}).get(name) or repo.get("homepage")
+    demo = urllib.parse.urlsplit(str(homepage)).hostname if homepage else "NOT SET"
+    description = tidy(config.get("description_overrides", {}).get(name) or repo.get("description") or "Description not set.", 112)
+    created = str(repo.get("created_at", ""))[:10] or "DATE UNKNOWN"
+    updated = str(repo.get("updated_at", ""))[:10] or "DATE UNKNOWN"
+    language = str(repo.get("language") or "Not set")
+    texture = texture_defs(stable_seed(name), PALETTES.get(category, PALETTES["General"]))
+    stars = int(repo.get("stargazers_count") or 0)
+    forks = int(repo.get("forks_count") or 0)
+    motif = MOTIFS.get(category, MOTIFS["General"])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="286" viewBox="0 0 900 286" role="img" aria-labelledby="t d"><title id="t">{esc(name)} project DNA / {esc(category)}</title><desc id="d">Repository metadata card from public GitHub fields and owner-maintained status.</desc>{texture}<rect width="900" height="286" rx="16" fill="url(#bg)"/><ellipse cx="230" cy="274" rx="320" ry="135" fill="url(#nebulaA)"/><ellipse cx="770" cy="14" rx="235" ry="110" fill="url(#nebulaB)"/><rect width="900" height="286" rx="16" fill="url(#micro)"/><rect width="900" height="286" rx="16" fill="url(#grid)"/>{star_shapes(stable_seed(name), 900, 286, 105, 16, 884)}<path d="M20 47H880M20 250H880" stroke="#9db4d8" stroke-opacity=".23"/><text x="32" y="31" fill="{accent}" font-family="monospace" font-size="10" letter-spacing="2">PROJECT DNA / {esc(category.upper())}</text><text x="34" y="94" fill="#f0f5fb" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700">{esc(tidy(name, 32))}</text><text x="36" y="121" fill="#b7c8dd" font-family="Arial,Helvetica,sans-serif" font-size="13">{esc(description)}</text><text x="36" y="157" fill="#93acc7" font-family="monospace" font-size="10">LANGUAGE / {esc(language)}     STATUS / {esc(status)}</text><text x="36" y="181" fill="#b8c9dd" font-family="monospace" font-size="10">TOPICS / {esc(tidy(topic_line, 96))}</text><text x="36" y="211" fill="#93acc7" font-family="monospace" font-size="10">CREATED / {esc(created)}     UPDATED / {esc(updated)}</text><text x="36" y="235" fill="#93acc7" font-family="monospace" font-size="10">STARS / {stars}     FORKS / {forks}     DEMO / {esc(tidy(demo, 34))}</text><g fill="none" stroke="{accent}" stroke-opacity=".76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{motif}</g><g transform="translate(844 10) scale(.10)" fill="#eef5ff"><path d="M67 207V72l73 87 73-87v135h-34v-55l-39 47-39-47v55z"/></g><text x="748" y="274" fill="#8195b2" font-family="monospace" font-size="8" letter-spacing="1">LOCAL / METADATA FIELD</text></svg>'''
+
+
+CONSTELLATION_GROUPS = [
+    ("AEROSPACE", {"Aerospace"}, (160, 154)),
+    ("SPACE SYSTEMS", {"Space Science", "Astronomy"}, (445, 154)),
+    ("INTELLIGENCE", {"Artificial Intelligence", "Machine Learning", "Data Science"}, (760, 154)),
+    ("ENGINEERING", {"Engineering"}, (1044, 335)),
+    ("SCIENTIFIC COMPUTING", {"Scientific Computing"}, (785, 542)),
+    ("SOFTWARE / AUTOMATION", {"Automation", "Software Tools", "Web Development"}, (412, 542)),
+    ("GENERAL", {"General"}, (155, 410)),
+]
+
+
+def constellation_group(category: str) -> int:
+    for index, (_, categories, _) in enumerate(CONSTELLATION_GROUPS):
+        if category in categories:
+            return index
+    return len(CONSTELLATION_GROUPS) - 1
+
+
+def constellation_svg(repositories: list[dict], limit: int = 30) -> str:
+    width, height = 1200, 690
+    visible = sorted(repositories, key=lambda r: (str(r.get("created_at", "")), r["name"].casefold()), reverse=True)[:max(1, limit)]
+    texture = texture_defs(1907, ("#58cde9", "#8f78e8", "#d07dbd"))
+    background_stars = star_shapes(1907, width, height, 280)
+    content = []
+    for group_index, (label, _, (cx, cy)) in enumerate(CONSTELLATION_GROUPS):
+        color = ("#70dff3", "#a18bea", "#d18cc6", "#74d4e9", "#b49aff", "#79c9eb", "#9ba9bf")[group_index]
+        content.append(f'<ellipse cx="{cx}" cy="{cy}" rx="115" ry="77" fill="none" stroke="{color}" stroke-opacity=".12" stroke-dasharray="2 8"/><text x="{cx}" y="{cy - 87}" text-anchor="middle" fill="{color}" font-family="monospace" font-size="11" letter-spacing="1.8">{label}</text>')
+        members = [r for r in visible if constellation_group(r.get("category", "General")) == group_index]
+        coords = []
+        for item_index, repo in enumerate(members):
+            angle = -math.pi / 2 + 2 * math.pi * item_index / max(len(members), 1)
+            radius = 0 if len(members) == 1 else 40 if len(members) <= 3 else 57
+            x, y = cx + math.cos(angle) * radius, cy + math.sin(angle) * radius * .72
+            coords.append((x, y))
+            color_accent = PALETTES.get(repo.get("category", "General"), PALETTES["General"])[0]
+            star = f'<path d="M{x:.1f} {y-6:.1f}l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="{color_accent}" stroke="#e8f5ff" stroke-opacity=".55" stroke-width=".6"/>'
+            label_x, anchor = (x + 9, "start") if x < cx + 8 else (x - 9, "end")
+            safe_name = esc(tidy(repo["name"], 18))
+            content.append(star + f'<text x="{label_x:.1f}" y="{y+3:.1f}" text-anchor="{anchor}" fill="#d5e2f0" font-family="Arial,Helvetica,sans-serif" font-size="10">{safe_name}</text>')
+        if len(coords) > 1:
+            path = " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
+            content.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-opacity=".28" stroke-width="1"/>')
+        content.append(f'<circle cx="{cx}" cy="{cy}" r="3" fill="{color}" fill-opacity=".72"/>')
+    extra = max(0, len(repositories) - len(visible))
+    overflow = f" · {extra} more in the archive" if extra else ""
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="t d"><title id="t">MiliMonster project constellation</title><desc id="d">Public projects grouped into aerospace, space systems, intelligence, engineering, scientific computing, and software constellations. Repository names are linked in the README below.</desc>{texture}<rect width="1200" height="690" rx="18" fill="url(#bg)"/><ellipse cx="296" cy="151" rx="400" ry="215" fill="url(#nebulaA)" opacity=".28"/><ellipse cx="895" cy="568" rx="355" ry="178" fill="url(#nebulaB)" opacity=".25"/><rect width="1200" height="690" rx="18" fill="url(#micro)"/><rect width="1200" height="690" rx="18" fill="url(#grid)"/>{background_stars}{''.join(content)}<path d="M26 648H1174" stroke="#8ca2bf" stroke-opacity=".24"/><text x="34" y="672" fill="#9db2cc" font-family="monospace" font-size="9" letter-spacing="1.4">LIVE REPOSITORY METADATA / {len(repositories)} PUBLIC PROJECTS{esc(overflow)}</text><text x="1018" y="672" fill="#70dff3" font-family="monospace" font-size="9" letter-spacing="1.2">M / FLIGHT MAP</text></svg>'''
+
+
+def readme_local_link_targets(text: str) -> list[str]:
+    targets = re.findall(r"!?(?:\[[^\]]*\])\(([^)\s]+)(?:\s+[^)]*)?\)", text)
+    targets += re.findall(r'<(?:img|a)\b[^>]*\b(?:src|href)=["\']([^"\']+)', text, flags=re.I)
+    return [target.strip().strip("<>") for target in targets]
+
+
+def audit_repository(repo: dict, config: dict, token: str | None, api: str, preview_path: str = "", allow_network: bool = True) -> dict:
+    """Audit public metadata, README links, root files and manually configured status."""
+    owner = repo.get("owner", {}).get("login") or str(repo.get("full_name", "")).split("/", 1)[0]
+    name = str(repo.get("name", ""))
+    tree_paths: set[str] = set()
+    tree_known = False
+    readme_text = ""
+    readme_path = "README.md"
+    readme_known = False
+    readme_exists = None
+    if allow_network:
+        try:
+            branch = urllib.parse.quote(str(repo.get("default_branch") or "main"), safe="")
+            raw, _ = request(f"{api.rstrip('/')}/repos/{owner}/{name}/git/trees/{branch}?recursive=1", token, max_bytes=2_000_000)
+            tree = json.loads(raw)
+            if isinstance(tree, dict) and isinstance(tree.get("tree"), list):
+                tree_paths = {str(item.get("path", "")) for item in tree["tree"] if item.get("path")}
+                tree_known = not bool(tree.get("truncated"))
+        except (RuntimeError, json.JSONDecodeError):
+            pass
+        try:
+            raw, _ = request(f"{api.rstrip('/')}/repos/{owner}/{name}/readme", token, max_bytes=300_000)
+            metadata = json.loads(raw)
+            readme_path = str(metadata.get("path") or "README.md")
+            content = metadata.get("content") or ""
+            if metadata.get("encoding") == "base64" and content:
+                readme_text = base64.b64decode(content).decode("utf-8", "replace")
+            elif metadata.get("download_url"):
+                body, _ = request(metadata["download_url"], token, "application/vnd.github.raw", max_bytes=1_000_000)
+                readme_text = body.decode("utf-8", "replace")
+            readme_known = True
+            readme_exists = True
+        except RuntimeError as exc:
+            if "HTTP 404" in str(exc):
+                readme_known = True
+                readme_exists = False
+        except (json.JSONDecodeError, ValueError, TypeError):
+            pass
+    else:
+        tree_paths = set(repo.get("_audit_tree_paths", []))
+        tree_known = "_audit_tree_paths" in repo
+        readme_text = str(repo.get("_audit_readme_text", ""))
+        readme_known = "_audit_readme_text" in repo
+        readme_exists = bool(repo.get("_audit_readme_exists", readme_known))
+
+    status = config.get("status_overrides", {}).get(name, "")
+    category = repo.get("category", "General")
+    demo_relevant = category in {"Web Development", "Weather"}
+    preview_relevant = category in {"Aerospace", "Space Science", "Astronomy", "Engineering", "Weather", "Data Science", "Web Development"}
+    homepage = config.get("homepage_overrides", {}).get(name) or repo.get("homepage")
+    has_preview = bool(preview_path or config.get("preview_image_overrides", {}).get(name))
+    broken = []
+    external = 0
+    readme_parent = str(Path(readme_path).parent).replace("\\", "/")
+    if readme_known:
+        for target in readme_local_link_targets(readme_text):
+            if target.startswith(("#", "mailto:")):
+                continue
+            parts = urllib.parse.urlsplit(target)
+            path = urllib.parse.unquote(parts.path)
+            if parts.scheme or parts.netloc:
+                if parts.hostname == "github.com" and path.startswith(f"/{owner}/{name}/"):
+                    path = re.sub(rf"^/{re.escape(owner)}/{re.escape(name)}/(?:blob|tree)/[^/]+/", "", path)
+                elif parts.hostname == "raw.githubusercontent.com" and path.startswith(f"/{owner}/{name}/"):
+                    path = re.sub(rf"^/{re.escape(owner)}/{re.escape(name)}/[^/]+/", "", path)
+                else:
+                    external += 1
+                    continue
+            if not path:
+                continue
+            candidate = path.lstrip("/") if path.startswith("/") else f"{readme_parent}/{path}" if readme_parent != "." else path
+            candidate = str(Path(candidate)).replace("\\", "/")
+            if tree_known and candidate not in tree_paths and not any(item.startswith(candidate.rstrip("/") + "/") for item in tree_paths):
+                broken.append(target)
+
+    missing = []
+    suggestions = []
+    if readme_exists is False or (tree_known and not any(Path(path).name.lower().startswith("readme") for path in tree_paths)):
+        missing.append("README missing")
+        suggestions.append("Add a README describing the project and how to run it.")
+    elif not readme_known:
+        missing.append("README check unavailable" if tree_known else "README check unavailable; repository tree could not be read")
+        suggestions.append("Confirm that a README exists on the default branch.")
+    if not str(repo.get("description") or "").strip():
+        missing.append("description missing")
+        suggestions.append("Add a short, specific repository description.")
+    if not repo.get("topics"):
+        missing.append("topics missing")
+        suggestions.append("Add a few accurate GitHub topics.")
+    if preview_relevant and not has_preview and (readme_known or tree_known):
+        missing.append("project preview missing")
+        suggestions.append("Add a representative screenshot or preview image stored in the repository.")
+    if demo_relevant and not homepage:
+        missing.append("demo link missing")
+        suggestions.append("Add a live demo URL when the project is deployed.")
+    if tree_known and ".gitignore" not in tree_paths:
+        missing.append(".gitignore missing")
+        suggestions.append("Add a .gitignore for the project's build and editor files.")
+    elif not tree_known:
+        missing.append(".gitignore check unavailable")
+    if not status:
+        missing.append("project status unset")
+        suggestions.append("Set a truthful status in config/projects.yml (Experiment, Learning, Active, Completed, or Research).")
+    if int(repo.get("size") or 0) <= 0:
+        missing.append("repository is empty")
+        suggestions.append("Add an initial project file or keep the empty repository out of the portfolio.")
+    if broken:
+        missing.append(f"{len(broken)} broken local README link(s)")
+        suggestions.append("Fix the broken relative README links: " + ", ".join(broken[:3]))
+    elif readme_known and tree_known:
+        suggestions.append("Relative README links resolved against the repository tree.")
+    if external:
+        suggestions.append(f"{external} external README link(s) were not probed; verify those URLs manually.")
+    return {"name": name, "url": repo.get("html_url", ""), "category": category, "status": str(status or "Not set"),
+            "missing": missing, "suggestions": suggestions, "broken_links": broken,
+            "checks": {"readme": readme_known, "tree": tree_known, "preview": has_preview, "demo": bool(homepage), "empty": int(repo.get("size") or 0) <= 0}}
+
+
+def quality_report(audits: list[dict], limit: int) -> str:
+    rows = ["# Cosmic portfolio readiness audit", "", "Generated from public repository metadata and repository contents. Missing items are recommendations, not claims about project quality. External URLs are listed as unverified because the audit does not probe third-party sites.", ""]
+    if not audits:
+        return "\n".join(rows + ["No eligible public repositories were found.", ""])
+    for audit in audits[:max(1, limit)]:
+        label = "READY CHECKS COMPLETE" if not audit["missing"] else "NEEDS REVIEW"
+        rows.extend([f"## [{esc(audit['name'])}]({audit['url']}) · {esc(audit['category'])} · {esc(label)}", ""])
+        rows.append("Missing or unverified: " + (", ".join(esc(item) for item in audit["missing"]) or "none").rstrip() + ".")
+        for suggestion in audit["suggestions"]:
+            rows.append(f"- {suggestion}")
+        rows.append("")
+    if len(audits) > limit:
+        rows.extend([f"Showing {limit} of {len(audits)} repositories. Increase `quality_report_limit` in `config/projects.yml` to include more.", ""])
+    return "\n".join(rows)
+
+
+def render_quality_summary(audits: list[dict], limit: int) -> str:
+    if not audits:
+        return "_No eligible public repositories are available for the readiness audit._"
+    lines = ["| REPOSITORY | PORTFOLIO STATUS | NEXT CHECK |", "|:--|:--|:--|"]
+    for audit in audits[:max(1, limit)]:
+        first = audit["missing"][0] if audit["missing"] else "all configured checks passed"
+        lines.append(f"| [{esc(audit['name'])}]({audit['url']}) | `{esc(audit['status'])}` | {esc(first)} |")
+    lines.append("")
+    lines.append("[Open the full readiness report](./reports/portfolio-quality.md). Checks are based on repository data; external README links are not probed.")
+    return "\n".join(lines)
+
+
+def render_constellation_links(repositories: list[dict], limit: int) -> str:
+    visible = sorted(repositories, key=lambda r: (str(r.get("created_at", "")), r["name"].casefold()), reverse=True)[:max(1, limit)]
+    if not visible:
+        return "_The constellation map will populate as public repositories are discovered._"
+    groups = []
+    for label, _, _ in CONSTELLATION_GROUPS:
+        members = [r for r in visible if CONSTELLATION_GROUPS[constellation_group(r.get("category", "General"))][0] == label]
+        if members:
+            links = "  ·  ".join(f"★ [{esc(repo['name'])}]({repo.get('html_url', '')})" for repo in members)
+            groups.append(f"**{label}**  \n{links}")
+    if len(repositories) > len(visible):
+        groups.append(f"[{len(repositories) - len(visible)} more repositories in the archive ↗](https://github.com/{esc(repositories[0].get('owner', {}).get('login', ''))}?tab=repositories)")
+    return "\n\n".join(groups)
+
+
+def render_mission_log(repositories: list[dict], config: dict) -> str:
+    limit = max(1, min(int(config.get("mission_log_limit", 8)), 24))
+    ordered = sorted(repositories, key=lambda r: (str(r.get("created_at", "")), r["name"].casefold()), reverse=True)[:limit]
+    if not ordered:
+        return "_Mission entries will appear when eligible public repositories are detected._"
+    rows = ["| DATE / PROJECT | DOMAIN / STATUS | MISSION SUMMARY | LINKS |", "|:--|:--|:--|:--|"]
+    for repo in ordered:
+        name = repo["name"]
+        created = str(repo.get("created_at", ""))[:10] or "DATE NOT PROVIDED"
+        category = repo.get("category", "General")
+        status = config.get("status_overrides", {}).get(name, "Not set")
+        summary = tidy(config.get("description_overrides", {}).get(name) or repo.get("description") or "Description not set.", 125)
+        homepage = config.get("homepage_overrides", {}).get(name) or repo.get("homepage")
+        dna_slug = re.sub(r"[^a-z0-9-]+", "-", name.casefold()).strip("-") or "project"
+        links = f"[Repository ↗]({repo.get('html_url', '')}) · [DNA card](./assets/cards/dna-{dna_slug}.svg)"
+        if homepage:
+            if not str(homepage).startswith(("https://", "http://")):
+                homepage = "https://" + str(homepage)
+            links += f" · [Demo ↗]({homepage})"
+        rows.append(f"| `{created}` · [{esc(name)}]({repo.get('html_url', '')}) | `{esc(category)}` · `{esc(status)}` | {esc(summary)} | {links} |")
+    if len(repositories) > len(ordered):
+        rows.extend(["", f"{len(repositories) - len(ordered)} older projects are in the [repository archive](https://github.com/{esc(ordered[0].get('owner', {}).get('login', ''))}?tab=repositories)."])
+    return "\n".join(rows)
+
+
+def research_card_svg(item: dict, index: int) -> str:
+    title = esc(tidy(item.get("title", "Research note"), 56))
+    question = esc(tidy(item.get("question", "Research question not yet entered."), 130))
+    domain = esc(item.get("domain", "RESEARCH"))
+    status = esc(item.get("status", "Not set"))
+    texture = texture_defs(stable_seed(title), PALETTES["Scientific Computing"])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="180" viewBox="0 0 900 180" role="img" aria-labelledby="t d"><title id="t">Research file: {title}</title><desc id="d">A research portfolio card generated from manually maintained project configuration.</desc>{texture}<rect width="900" height="180" rx="14" fill="url(#bg)"/><ellipse cx="740" cy="170" rx="300" ry="120" fill="url(#nebulaA)" opacity=".55"/><rect width="900" height="180" rx="14" fill="url(#micro)"/><rect width="900" height="180" rx="14" fill="url(#grid)"/><text x="30" y="32" fill="#70dff3" font-family="monospace" font-size="10" letter-spacing="2">RESEARCH DIVISION / {index:02d} / {domain}</text><text x="30" y="77" fill="#eef5ff" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700">{title}</text><text x="32" y="108" fill="#b7c8dd" font-family="Arial,Helvetica,sans-serif" font-size="13">QUESTION / {question}</text><text x="32" y="149" fill="#9db2cc" font-family="monospace" font-size="10">STATUS / {status}</text><path d="M720 126c38-55 91-67 147-36" fill="none" stroke="#a18bea" stroke-width="1.5"/><circle cx="866" cy="92" r="5" fill="#70dff3"/></svg>'''
+
+
+def render_research(items: list[dict]) -> str:
+    if not items:
+        return "_Research division is ready for manually curated questions. No findings or publications have been added yet._\n\nAdd research metadata in `config/projects.yml`; only enter findings after you have verified them."
+    rows = []
+    for index, item in enumerate(items, 1):
+        title = str(item.get("title", "Research note"))
+        name = re.sub(r"[^a-z0-9-]+", "-", title.casefold()).strip("-") or f"research-{index}"
+        rows.append(f'<tr><td width="100%" valign="top"><a href="{esc(item.get("project_link") or item.get("report_link") or "#")}"><img src="./assets/cards/research-{name}.svg" alt="Research card for {esc(title)}" width="100%" /></a>\n\n**RESEARCH QUESTION**  \n{esc(tidy(item.get("question", ""), 240))}  \n\n**DATASET / METHOD**  \n{esc(tidy(item.get("dataset", "Not set"), 150))} · {esc(tidy(item.get("methodology", "Not set"), 150))}  \n\n**STATUS** `{esc(item.get("status", "Not set"))}`{f"  \n\n**VERIFIED FINDINGS**  \n{esc(tidy(item.get('findings'), 240))}" if item.get("findings") else ""}{f"  \n\n[Project ↗]({esc(item.get('project_link'))})" if item.get("project_link") else ""}{f" · [Report ↗]({esc(item.get('report_link'))})" if item.get("report_link") else ""}</td></tr>')
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
 
 
 def update_marked_section(readme: str, name: str, content: str) -> str:
@@ -353,6 +641,7 @@ def project_card(repo: dict, config: dict, index: int, kind: str) -> str:
     if preview_path:
         links.append(f"[Repository preview ↗](./{preview_path})")
     star = f" · `★ {int(repo.get('stargazers_count') or 0)}` · `⑂ {int(repo.get('forks_count') or 0)}`" if display.get("show_stars", True) else ""
+    status = config.get("status_overrides", {}).get(name, "Not set")
     recent = " · `NEW`" if kind == "recent" else ""
     created = str(repo.get("created_at", ""))[:10]
     updated = str(repo.get("updated_at", ""))[:10]
@@ -363,10 +652,12 @@ def project_card(repo: dict, config: dict, index: int, kind: str) -> str:
 <a href="{esc(repo.get('html_url', ''))}"><img src="./{art}" alt="{esc(name)} {esc(category)} project artwork" width="100%" /></a>
 {f'<br /><a href="./{esc(preview_path)}"><img src="./{esc(preview_path)}" alt="Locally stored README preview for {esc(name)}" width="68%" /></a>' if preview_path else ''}
 
-**{esc(name)}** · `{esc(category.upper())}`{recent}{star}  
+**{esc(name)}** · `{esc(category.upper())}`{recent}  
 {esc(description)}
 
 {pills}
+
+`STATUS / {esc(status)}`{star}
 
 `{esc(dates or 'PUBLIC REPOSITORY')}`
 
@@ -419,7 +710,8 @@ def load_config(root: Path) -> dict:
 def update(root: Path, config: dict, repositories: list[dict], token: str | None, api: str, discover_previews: bool = False) -> None:
     readme_path = root / "README.md"
     original = readme_path.read_text(encoding="utf-8")
-    repos = normalized_repositories(repositories, config)
+    audit_targets = normalized_repositories(repositories, config, include_empty=True)
+    repos = [repo for repo in audit_targets if int(repo.get("size") or 0) > 0]
     by_name = {r["name"]: r for r in repos}
     featured_names = config.get("featured_repositories", [])
     featured = [by_name[name] for name in featured_names if name in by_name]
@@ -438,6 +730,11 @@ def update(root: Path, config: dict, repositories: list[dict], token: str | None
                 repo["_owned_preview"] = preview[0]
                 preview_files[root / preview[0]] = preview[1]
 
+    audits = []
+    for repo in audit_targets:
+        preview = repo.get("_owned_preview", "") or config.get("preview_image_overrides", {}).get(repo["name"], "")
+        audits.append(audit_repository(repo, config, token, api, str(preview), allow_network=discover_previews))
+
     cards = root / "assets" / "cards"
     artwork: dict[Path, str] = {}
     for label, seed, color in [
@@ -445,23 +742,31 @@ def update(root: Path, config: dict, repositories: list[dict], token: str | None
         ("02 / Mission status", 211, "#71cde4"),
         ("03 / Featured missions", 307, "#a58df0"),
         ("04 / Engineering toolkit", 401, "#73c6e7"),
-        ("05 / Activity telemetry", 503, "#73d7ec"),
-        ("06 / Research interests", 601, "#ad8ee8"),
-        ("07 / Recent public projects", 701, "#d187c7"),
+        ("05 / Project constellation", 451, "#78dff2"),
+        ("06 / Activity telemetry", 503, "#73d7ec"),
+        ("07 / Mission log", 551, "#78dff2"),
+        ("08 / Portfolio readiness", 571, "#a18bea"),
+        ("09 / Research division", 601, "#ad8ee8"),
+        ("10 / Recent public projects", 701, "#d187c7"),
     ]:
-        slug = label.split("/", 1)[1].strip().split(" ", 1)[0].lower()
-        if slug == "profile": filename = "section-profile.svg"
-        elif slug == "mission": filename = "section-mission.svg"
-        elif slug == "featured": filename = "section-missions.svg"
-        elif slug == "engineering": filename = "section-toolkit.svg"
-        elif slug == "activity": filename = "section-telemetry.svg"
-        elif slug == "research": filename = "section-research.svg"
+        slug = label.split("/", 1)[1].strip().lower()
+        if "profile" in slug: filename = "section-profile.svg"
+        elif "mission status" in slug: filename = "section-mission.svg"
+        elif "featured" in slug: filename = "section-missions.svg"
+        elif "engineering" in slug: filename = "section-toolkit.svg"
+        elif "constellation" in slug: filename = "section-constellation.svg"
+        elif "activity" in slug: filename = "section-telemetry.svg"
+        elif "mission log" in slug: filename = "section-mission-log.svg"
+        elif "readiness" in slug: filename = "section-quality.svg"
+        elif "research" in slug: filename = "section-research.svg"
         else: filename = "section-recent.svg"
         artwork[root / "assets" / "dividers" / filename] = make_section_svg(label, seed, color)
     artwork[root / "assets" / "dividers" / "footer-orbit.svg"] = make_footer_svg()
     artwork[root / "assets" / "banners" / "cosmic-header.svg"] = make_hero_svg()
     artwork[cards / "stats-dashboard.svg"] = make_stats_svg(repos)
     artwork[cards / "project-card-template.svg"] = card_svg({"name": "PROJECT TITLE", "description": "A category-specific card from public repository metadata."}, "General", "TECHNOLOGY / DATA")
+    map_path = root / "assets" / "maps" / "project-constellation.svg"
+    artwork[map_path] = constellation_svg(repos, int(config.get("constellation_limit", 30)))
     for name, content in make_backgrounds().items():
         artwork[root / "assets" / "backgrounds" / name] = content
     artwork[root / "assets" / "icons" / "telemetry.svg"] = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#75d9f4" stroke-opacity=".7"/><path d="M5 16h7l3-6 4 12 3-6h5" fill="none" stroke="#b3a1ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -473,8 +778,28 @@ def update(root: Path, config: dict, repositories: list[dict], token: str | None
             filename = f"{kind}-{repo['name'].casefold()}.svg"
             artwork[cards / filename] = card_svg(repo, category, language)
 
+    # One metadata card per eligible public repository, linked from the mission log.
+    for repo in repos:
+        slug = re.sub(r"[^a-z0-9-]+", "-", repo["name"].casefold()).strip("-") or "project"
+        artwork[cards / f"dna-{slug}.svg"] = dna_card_svg(repo, config)
+
+    research_items = config.get("research_projects", []) or []
+    if not isinstance(research_items, list):
+        raise RuntimeError("research_projects must be a list in config/projects.yml")
+    for index, item in enumerate(research_items, 1):
+        if not isinstance(item, dict) or not str(item.get("title", "")).strip() or not str(item.get("question", "")).strip():
+            raise RuntimeError("Each research project needs a title and research question")
+        slug = re.sub(r"[^a-z0-9-]+", "-", str(item["title"]).casefold()).strip("-") or f"research-{index}"
+        artwork[cards / f"research-{slug}.svg"] = research_card_svg(item, index)
+
     new_readme = update_marked_section(original, "AUTO-FEATURED", render_gallery(featured, config, "featured"))
     new_readme = update_marked_section(new_readme, "AUTO-RECENT", render_gallery(recent, config, "recent"))
+    new_readme = update_marked_section(new_readme, "AUTO-CONSTELLATION", render_constellation_links(repos, int(config.get("constellation_limit", 30))))
+    new_readme = update_marked_section(new_readme, "AUTO-QUALITY", render_quality_summary(audits, int(config.get("quality_report_limit", 30))))
+    new_readme = update_marked_section(new_readme, "AUTO-MISSION-LOG", render_mission_log(repos, config))
+    new_readme = update_marked_section(new_readme, "AUTO-RESEARCH", render_research(research_items))
+    audit_path = root / "reports" / "portfolio-quality.md"
+    audit_text = quality_report(audits, int(config.get("quality_report_limit", 30)))
     # All network reads and README validation finish before any output file changes.
     for path, content in preview_files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -483,6 +808,7 @@ def update(root: Path, config: dict, repositories: list[dict], token: str | None
         temporary.replace(path)
     for path, content in artwork.items():
         atomic_write(path, content)
+    atomic_write(audit_path, audit_text)
     if new_readme != original:
         atomic_write(readme_path, new_readme)
 
