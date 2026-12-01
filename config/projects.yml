@@ -9,6 +9,9 @@ featured_repositories:
 excluded_repositories:
   - brainrotmilindexe
 recent_limit: 4
+mission_log_limit: 8
+constellation_limit: 30
+quality_report_limit: 30
 exclude_forks: true
 exclude_archived: true
 
@@ -27,8 +30,13 @@ description_overrides:
     A weather intelligence application with live conditions, forecasts, air-quality data, sampled map layers, and transparent rules built on Open-Meteo APIs.
 
 homepage_overrides: {}
+# Set only after checking each project's actual lifecycle.
+status_overrides: {}
 # Previews must be stored in this repository, for example assets/previews/my-project.png.
 preview_image_overrides: {}
+
+# Research entries are manual: do not add findings until verified.
+research_projects: []
 
 featured_details:
   astradecision:
