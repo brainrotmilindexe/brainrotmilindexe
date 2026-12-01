@@ -712,13 +712,17 @@ def update(root: Path, config: dict, repositories: list[dict], token: str | None
     original = readme_path.read_text(encoding="utf-8")
     audit_targets = normalized_repositories(repositories, config, include_empty=True)
     repos = [repo for repo in audit_targets if int(repo.get("size") or 0) > 0]
-    by_name = {r["name"]: r for r in repos}
+    by_name = {r["name"]: r for r in audit_targets}
     featured_names = config.get("featured_repositories", [])
     featured = [by_name[name] for name in featured_names if name in by_name]
     featured_keys = {r["name"].casefold() for r in featured}
     recent_limit = max(0, min(int(config.get("recent_limit", 4)), 12))
-    recent = sorted((r for r in repos if r["name"].casefold() not in featured_keys),
-                    key=lambda r: (r.get("created_at") or "", r.get("updated_at") or ""), reverse=True)[:recent_limit]
+    newest_first = sorted(audit_targets,
+                          key=lambda r: (r.get("created_at") or "", r.get("updated_at") or ""), reverse=True)
+    non_featured = [r for r in newest_first if r["name"].casefold() not in featured_keys]
+    # Prefer projects outside the curated gallery; use recent featured repos to fill
+    # the panel when there are not enough other eligible public repositories.
+    recent = (non_featured + [r for r in newest_first if r["name"].casefold() in featured_keys])[:recent_limit]
 
     preview_files: dict[Path, bytes] = {}
     if discover_previews:
