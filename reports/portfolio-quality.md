@@ -2,6 +2,13 @@
 
 Generated from public repository metadata and repository contents. Missing items are recommendations, not claims about project quality. External URLs are listed as unverified because the audit does not probe third-party sites.
 
+## [meridian-university-library](https://github.com/brainrotmilindexe/meridian-university-library) · Software Tools · NEEDS REVIEW
+
+Missing or unverified: topics missing, project status unset.
+- Add a few accurate GitHub topics.
+- Set a truthful status in config/projects.yml (Experiment, Learning, Active, Completed, or Research).
+- Relative README links resolved against the repository tree.
+
 ## [astradecision](https://github.com/brainrotmilindexe/astradecision) · Space Science · NEEDS REVIEW
 
 Missing or unverified: project status unset.
