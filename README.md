@@ -62,25 +62,6 @@ Project lifecycle labels in the gallery come from `config/projects.yml`. An unse
 <tr>
 <td width="100%" valign="top">
 
-<a href="https://github.com/brainrotmilindexe/astradecision"><img src="./assets/cards/featured-astradecision.svg" alt="astradecision Space Science project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/astradecision.jpg"><img src="./assets/previews/astradecision.jpg" alt="Locally stored README preview for astradecision" width="68%" /></a>
-
-**astradecision** · `SPACE SCIENCE`  
-An asteroid mission intelligence explorer using NASA/JPL NHATS and SBDB data. Compares mission trade-offs, Pareto-efficient options, and ranking robustness under changing preferences. This is a decision aid;…
-
-`TypeScript` `Python` `FastAPI` `NASA/JPL APIs` `asteroid` `decision-analysis` `fastapi`
-
-`STATUS / Not set` · `★ 3` · `⑂ 0`
-
-`created 2026-11-30 · updated 2026-12-08`
-
-[Repository ↗](https://github.com/brainrotmilindexe/astradecision) · [Repository preview ↗](./assets/previews/astradecision.jpg)
-
-</td>
-</tr>
-<tr>
-<td width="100%" valign="top">
-
 <a href="https://github.com/brainrotmilindexe/MYOrchard"><img src="./assets/cards/featured-myorchard.svg" alt="MYOrchard Engineering project artwork" width="100%" /></a>
 <br /><a href="./assets/previews/myorchard.png"><img src="./assets/previews/myorchard.png" alt="Locally stored README preview for MYOrchard" width="68%" /></a>
 
@@ -158,7 +139,7 @@ Each star has a matching repository link below. The map shows up to the configur
 
 <!-- AUTO-CONSTELLATION-START -->
 **SPACE SYSTEMS**  
-★ [astradecision](https://github.com/brainrotmilindexe/astradecision)
+★ [khagolanvesh](https://github.com/brainrotmilindexe/khagolanvesh)
 
 **INTELLIGENCE**  
 ★ [MYOrchard](https://github.com/brainrotmilindexe/MYOrchard)
@@ -194,7 +175,7 @@ GitHub’s native contribution calendar below this README remains the activity h
 |:--|:--|:--|:--|
 | `2026-12-09` · [atm-banking-system](https://github.com/brainrotmilindexe/atm-banking-system) | `Engineering` · `Not set` | ATM banking simulation: a C banking engine, a terminal app and a 13-screen web interface. Exact paise arithmetic, salted… | [Repository ↗](https://github.com/brainrotmilindexe/atm-banking-system) · [DNA card](./assets/cards/dna-atm-banking-system.svg) |
 | `2026-12-08` · [library-management-system](https://github.com/brainrotmilindexe/library-management-system) | `Software Tools` · `Not set` | Library Management System — a complete library administration system for a B.Tech C Programming project. All business rules… | [Repository ↗](https://github.com/brainrotmilindexe/library-management-system) · [DNA card](./assets/cards/dna-library-management-system.svg) · [Demo ↗](https://library-management-system-nkd9n5.freebuff.site) |
-| `2026-11-30` · [astradecision](https://github.com/brainrotmilindexe/astradecision) | `Space Science` · `Not set` | An asteroid mission intelligence explorer using NASA/JPL NHATS and SBDB data. Compares mission trade-offs, Pareto-efficient… | [Repository ↗](https://github.com/brainrotmilindexe/astradecision) · [DNA card](./assets/cards/dna-astradecision.svg) |
+| `2026-11-30` · [khagolanvesh](https://github.com/brainrotmilindexe/khagolanvesh) | `Space Science` · `Not set` | KHAGOLANVESH (खगोलान्वेष) — an interactive scientific platform for near-Earth asteroid exploration, multi-criteria mission… | [Repository ↗](https://github.com/brainrotmilindexe/khagolanvesh) · [DNA card](./assets/cards/dna-khagolanvesh.svg) · [Demo ↗](https://astradecision.onrender.com) |
 | `2026-11-17` · [VayuMetricz](https://github.com/brainrotmilindexe/VayuMetricz) | `Weather` · `Not set` | A weather intelligence application with live conditions, forecasts, air-quality data, sampled map layers, and transparent… | [Repository ↗](https://github.com/brainrotmilindexe/VayuMetricz) · [DNA card](./assets/cards/dna-vayumetricz.svg) |
 | `2026-11-07` · [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse) | `Web Development` · `Not set` | A NASA imagery discovery platform with mission records, curated collections, astronomy notes, and a browser-local Field… | [Repository ↗](https://github.com/brainrotmilindexe/acrooosverse) · [DNA card](./assets/cards/dna-acrooosverse.svg) |
 | `2026-10-26` · [MYOrchard](https://github.com/brainrotmilindexe/MYOrchard) | `Data Science` · `Not set` | A full-stack analytics workbench for data profiling, quality, cleaning, statistics, modelling, simulation, and reports. Its… | [Repository ↗](https://github.com/brainrotmilindexe/MYOrchard) · [DNA card](./assets/cards/dna-myorchard.svg) |
@@ -209,7 +190,7 @@ GitHub’s native contribution calendar below this README remains the activity h
 |:--|:--|:--|
 | [atm-banking-system](https://github.com/brainrotmilindexe/atm-banking-system) | `Not set` | topics missing |
 | [library-management-system](https://github.com/brainrotmilindexe/library-management-system) | `Not set` | topics missing |
-| [astradecision](https://github.com/brainrotmilindexe/astradecision) | `Not set` | project status unset |
+| [khagolanvesh](https://github.com/brainrotmilindexe/khagolanvesh) | `Not set` | project status unset |
 | [VayuMetricz](https://github.com/brainrotmilindexe/VayuMetricz) | `Not set` | demo link missing |
 | [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse) | `Not set` | project preview missing |
 | [MYOrchard](https://github.com/brainrotmilindexe/MYOrchard) | `Not set` | project status unset |
@@ -243,7 +224,7 @@ Latest eligible public repositories, refreshed automatically every six hours. Th
 <td width="50%" valign="top">
 
 <a href="https://github.com/brainrotmilindexe/atm-banking-system"><img src="./assets/cards/recent-atm-banking-system.svg" alt="atm-banking-system Engineering project artwork" width="100%" /></a>
-
+<br /><a href="./assets/previews/atm-banking-system.png"><img src="./assets/previews/atm-banking-system.png" alt="Locally stored README preview for atm-banking-system" width="68%" /></a>
 
 **atm-banking-system** · `ENGINEERING` · `NEW`  
 ATM banking simulation: a C banking engine, a terminal app and a 13-screen web interface. Exact paise arithmetic, salted PIN hashing and printed…
@@ -254,7 +235,7 @@ ATM banking simulation: a C banking engine, a terminal app and a 13-screen web i
 
 `created 2026-12-09 · updated 2026-12-09`
 
-[Repository ↗](https://github.com/brainrotmilindexe/atm-banking-system)
+[Repository ↗](https://github.com/brainrotmilindexe/atm-banking-system) · [Repository preview ↗](./assets/previews/atm-banking-system.png)
 
 </td>
 <td width="50%" valign="top">
@@ -278,19 +259,19 @@ Library Management System — a complete library administration system for a B.T
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://github.com/brainrotmilindexe/astradecision"><img src="./assets/cards/recent-astradecision.svg" alt="astradecision Space Science project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/astradecision.jpg"><img src="./assets/previews/astradecision.jpg" alt="Locally stored README preview for astradecision" width="68%" /></a>
+<a href="https://github.com/brainrotmilindexe/khagolanvesh"><img src="./assets/cards/recent-khagolanvesh.svg" alt="khagolanvesh Space Science project artwork" width="100%" /></a>
+<br /><a href="./assets/previews/khagolanvesh.jpg"><img src="./assets/previews/khagolanvesh.jpg" alt="Locally stored README preview for khagolanvesh" width="68%" /></a>
 
-**astradecision** · `SPACE SCIENCE` · `NEW`  
-An asteroid mission intelligence explorer using NASA/JPL NHATS and SBDB data. Compares mission trade-offs, Pareto-efficient options, and ranking…
+**khagolanvesh** · `SPACE SCIENCE` · `NEW`  
+KHAGOLANVESH (खगोलान्वेष) — an interactive scientific platform for near-Earth asteroid exploration, multi-criteria mission analysis and reproducible…
 
-`TypeScript` `asteroid` `decision-analysis` `fastapi`
+`Python` `asteroid` `astronomy` `decision-analysis`
 
 `STATUS / Not set` · `★ 3` · `⑂ 0`
 
-`created 2026-11-30 · updated 2026-12-08`
+`created 2026-11-30 · updated 2026-12-10`
 
-[Repository ↗](https://github.com/brainrotmilindexe/astradecision) · [Repository preview ↗](./assets/previews/astradecision.jpg)
+[Repository ↗](https://github.com/brainrotmilindexe/khagolanvesh) · [Live site ↗](https://astradecision.onrender.com) · [Repository preview ↗](./assets/previews/khagolanvesh.jpg)
 
 </td>
 <td width="50%" valign="top">
