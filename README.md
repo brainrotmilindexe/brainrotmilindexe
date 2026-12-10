@@ -163,8 +163,11 @@ Each star has a matching repository link below. The map shows up to the configur
 **INTELLIGENCE**  
 ★ [MYOrchard](https://github.com/brainrotmilindexe/MYOrchard)
 
+**ENGINEERING**  
+★ [atm-banking-system](https://github.com/brainrotmilindexe/atm-banking-system)
+
 **SOFTWARE / AUTOMATION**  
-★ [meridian-university-library](https://github.com/brainrotmilindexe/meridian-university-library)  ·  ★ [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse)
+★ [library-management-system](https://github.com/brainrotmilindexe/library-management-system)  ·  ★ [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse)
 
 **GENERAL**  
 ★ [VayuMetricz](https://github.com/brainrotmilindexe/VayuMetricz)
@@ -189,7 +192,8 @@ GitHub’s native contribution calendar below this README remains the activity h
 <!-- AUTO-MISSION-LOG-START -->
 | DATE / PROJECT | DOMAIN / STATUS | MISSION SUMMARY | LINKS |
 |:--|:--|:--|:--|
-| `2026-12-08` · [meridian-university-library](https://github.com/brainrotmilindexe/meridian-university-library) | `Software Tools` · `Not set` | B.Tech C Programming project: a library management system whose entire business logic is written in C and compiled to… | [Repository ↗](https://github.com/brainrotmilindexe/meridian-university-library) · [DNA card](./assets/cards/dna-meridian-university-library.svg) |
+| `2026-12-09` · [atm-banking-system](https://github.com/brainrotmilindexe/atm-banking-system) | `Engineering` · `Not set` | ATM banking simulation: a C banking engine, a terminal app and a 13-screen web interface. Exact paise arithmetic, salted… | [Repository ↗](https://github.com/brainrotmilindexe/atm-banking-system) · [DNA card](./assets/cards/dna-atm-banking-system.svg) |
+| `2026-12-08` · [library-management-system](https://github.com/brainrotmilindexe/library-management-system) | `Software Tools` · `Not set` | Library Management System — a complete library administration system for a B.Tech C Programming project. All business rules… | [Repository ↗](https://github.com/brainrotmilindexe/library-management-system) · [DNA card](./assets/cards/dna-library-management-system.svg) · [Demo ↗](https://library-management-system-nkd9n5.freebuff.site) |
 | `2026-11-30` · [astradecision](https://github.com/brainrotmilindexe/astradecision) | `Space Science` · `Not set` | An asteroid mission intelligence explorer using NASA/JPL NHATS and SBDB data. Compares mission trade-offs, Pareto-efficient… | [Repository ↗](https://github.com/brainrotmilindexe/astradecision) · [DNA card](./assets/cards/dna-astradecision.svg) |
 | `2026-11-17` · [VayuMetricz](https://github.com/brainrotmilindexe/VayuMetricz) | `Weather` · `Not set` | A weather intelligence application with live conditions, forecasts, air-quality data, sampled map layers, and transparent… | [Repository ↗](https://github.com/brainrotmilindexe/VayuMetricz) · [DNA card](./assets/cards/dna-vayumetricz.svg) |
 | `2026-11-07` · [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse) | `Web Development` · `Not set` | A NASA imagery discovery platform with mission records, curated collections, astronomy notes, and a browser-local Field… | [Repository ↗](https://github.com/brainrotmilindexe/acrooosverse) · [DNA card](./assets/cards/dna-acrooosverse.svg) |
@@ -203,7 +207,8 @@ GitHub’s native contribution calendar below this README remains the activity h
 <!-- AUTO-QUALITY-START -->
 | REPOSITORY | PORTFOLIO STATUS | NEXT CHECK |
 |:--|:--|:--|
-| [meridian-university-library](https://github.com/brainrotmilindexe/meridian-university-library) | `Not set` | topics missing |
+| [atm-banking-system](https://github.com/brainrotmilindexe/atm-banking-system) | `Not set` | topics missing |
+| [library-management-system](https://github.com/brainrotmilindexe/library-management-system) | `Not set` | topics missing |
 | [astradecision](https://github.com/brainrotmilindexe/astradecision) | `Not set` | project status unset |
 | [VayuMetricz](https://github.com/brainrotmilindexe/VayuMetricz) | `Not set` | demo link missing |
 | [acrooosverse](https://github.com/brainrotmilindexe/acrooosverse) | `Not set` | project preview missing |
@@ -237,21 +242,40 @@ Latest eligible public repositories, refreshed automatically every six hours. Th
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://github.com/brainrotmilindexe/meridian-university-library"><img src="./assets/cards/recent-meridian-university-library.svg" alt="meridian-university-library Software Tools project artwork" width="100%" /></a>
-<br /><a href="./assets/previews/meridian-university-library.png"><img src="./assets/previews/meridian-university-library.png" alt="Locally stored README preview for meridian-university-library" width="68%" /></a>
+<a href="https://github.com/brainrotmilindexe/atm-banking-system"><img src="./assets/cards/recent-atm-banking-system.svg" alt="atm-banking-system Engineering project artwork" width="100%" /></a>
 
-**meridian-university-library** · `SOFTWARE TOOLS` · `NEW`  
-B.Tech C Programming project: a library management system whose entire business logic is written in C and compiled to WebAssembly, with a browser…
+
+**atm-banking-system** · `ENGINEERING` · `NEW`  
+ATM banking simulation: a C banking engine, a terminal app and a 13-screen web interface. Exact paise arithmetic, salted PIN hashing and printed…
+
+`C`
+
+`STATUS / Not set` · `★ 1` · `⑂ 0`
+
+`created 2026-12-09 · updated 2026-12-09`
+
+[Repository ↗](https://github.com/brainrotmilindexe/atm-banking-system)
+
+</td>
+<td width="50%" valign="top">
+
+<a href="https://github.com/brainrotmilindexe/library-management-system"><img src="./assets/cards/recent-library-management-system.svg" alt="library-management-system Software Tools project artwork" width="100%" /></a>
+<br /><a href="./assets/previews/library-management-system.png"><img src="./assets/previews/library-management-system.png" alt="Locally stored README preview for library-management-system" width="68%" /></a>
+
+**library-management-system** · `SOFTWARE TOOLS` · `NEW`  
+Library Management System — a complete library administration system for a B.Tech C Programming project. All business rules run in C compiled to…
 
 `C`
 
 `STATUS / Not set` · `★ 0` · `⑂ 0`
 
-`created 2026-12-08 · updated 2026-12-08`
+`created 2026-12-08 · updated 2026-12-09`
 
-[Repository ↗](https://github.com/brainrotmilindexe/meridian-university-library) · [Repository preview ↗](./assets/previews/meridian-university-library.png)
+[Repository ↗](https://github.com/brainrotmilindexe/library-management-system) · [Live site ↗](https://library-management-system-nkd9n5.freebuff.site) · [Repository preview ↗](./assets/previews/library-management-system.png)
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/brainrotmilindexe/astradecision"><img src="./assets/cards/recent-astradecision.svg" alt="astradecision Space Science project artwork" width="100%" /></a>
@@ -269,8 +293,6 @@ An asteroid mission intelligence explorer using NASA/JPL NHATS and SBDB data. Co
 [Repository ↗](https://github.com/brainrotmilindexe/astradecision) · [Repository preview ↗](./assets/previews/astradecision.jpg)
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 <a href="https://github.com/brainrotmilindexe/VayuMetricz"><img src="./assets/cards/recent-vayumetricz.svg" alt="VayuMetricz Weather project artwork" width="100%" /></a>
@@ -286,23 +308,6 @@ A weather intelligence application with live conditions, forecasts, air-quality 
 `created 2026-11-17 · updated 2026-12-01`
 
 [Repository ↗](https://github.com/brainrotmilindexe/VayuMetricz) · [Repository preview ↗](./assets/previews/vayumetricz.png)
-
-</td>
-<td width="50%" valign="top">
-
-<a href="https://github.com/brainrotmilindexe/acrooosverse"><img src="./assets/cards/recent-acrooosverse.svg" alt="acrooosverse Web Development project artwork" width="100%" /></a>
-
-
-**acrooosverse** · `WEB DEVELOPMENT` · `NEW`  
-A NASA imagery discovery platform with mission records, curated collections, astronomy notes, and a browser-local Field Book for saved records.
-
-`TypeScript` `astronomy` `nasa` `open-data`
-
-`STATUS / Not set` · `★ 1` · `⑂ 0`
-
-`created 2026-11-07 · updated 2026-12-01`
-
-[Repository ↗](https://github.com/brainrotmilindexe/acrooosverse)
 
 </td>
 </tr>
