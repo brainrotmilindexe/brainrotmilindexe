@@ -46,3 +46,4 @@ Missing or unverified: project preview missing, demo link missing, project statu
 Missing or unverified: project status unset.
 - Set a truthful status in config/projects.yml (Experiment, Learning, Active, Completed, or Research).
 - Relative README links resolved against the repository tree.
+- 1 external README link(s) were not probed; verify those URLs manually.
