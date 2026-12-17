@@ -2,6 +2,13 @@
 
 Generated from public repository metadata and repository contents. Missing items are recommendations, not claims about project quality. External URLs are listed as unverified because the audit does not probe third-party sites.
 
+## [task-management-app](https://github.com/brainrotmilindexe/task-management-app) · Web Development · NEEDS REVIEW
+
+Missing or unverified: topics missing, project status unset.
+- Add a few accurate GitHub topics.
+- Set a truthful status in config/projects.yml (Experiment, Learning, Active, Completed, or Research).
+- Relative README links resolved against the repository tree.
+
 ## [atm-banking-system](https://github.com/brainrotmilindexe/atm-banking-system) · Engineering · NEEDS REVIEW
 
 Missing or unverified: topics missing, project status unset.
